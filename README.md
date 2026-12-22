@@ -1,106 +1,106 @@
 # NUXU
 
-A web app to run a smart home from one place: control ten kinds of devices, organize them by home and room, and automate them with routines.
+Una aplicación web para manejar una casa inteligente desde un solo lugar: controlás diez tipos de dispositivos, los organizás por casa y ambiente, y los automatizás con rutinas.
 
-![NUXU landing page](docs/landing.png)
+![Página de inicio de NUXU](docs/landing.png)
 
-Built with Vue 3 and TypeScript for the **Human-Computer Interaction** course at [ITBA](https://www.itba.edu.ar/). There is also a [native Android version](https://github.com/matsdah/SMART-HOME-ANDROID).
+Hecha con Vue 3 y TypeScript para la materia **Interacción Humano-Computadora** del [ITBA](https://www.itba.edu.ar/). También hay una [versión nativa para Android](https://github.com/matsdah/SMART-HOME-ANDROID).
 
-## Features
+## Funciones
 
-- **Device Control** — manage lights, AC, blinds, alarms, speakers, ovens, fridges, doors, taps, and vacuums with device-specific control panels
-- **Homes & Rooms** — organize devices across multiple homes and rooms with drag-and-drop reordering
-- **Routines** — combine actions on several devices and run them on demand or on a schedule (schedules run while the Routines page is open)
-- **Activity Logs** — browse and filter the event history
-- **Live Updates** — device changes arrive over Socket.IO, when a WebSocket URL is configured
-- **Authentication** — register, login, email verification, and password recovery
-- **Settings** — user preferences and home configuration
-- **Responsive Design** — works on desktop and mobile
+- **Dispositivos:** luces, aires acondicionados, persianas, alarmas, parlantes, hornos, heladeras, puertas, canillas y aspiradoras, cada uno con su propio panel de control.
+- **Casas y ambientes:** varias casas con sus ambientes, que se reordenan arrastrándolos.
+- **Rutinas:** combinan acciones de varios dispositivos y se ejecutan a mano o en un horario. Los horarios funcionan mientras la página de rutinas está abierta.
+- **Historial:** registro de eventos con filtros.
+- **Cambios en vivo:** los dispositivos se actualizan por Socket.IO, si se configura la URL del servidor.
+- **Cuentas:** registro, inicio de sesión, verificación por email y recuperación de contraseña.
+- **Configuración:** preferencias del usuario y de la casa.
+- **Diseño adaptable:** funciona en computadoras y celulares.
 
-## Tech Stack
+## Tecnologías
 
-| Layer            | Technology                  |
-| ---------------- | --------------------------- |
-| Framework        | Vue 3 (Composition API)     |
-| Language         | TypeScript                  |
-| Build Tool       | Vite                        |
-| State Management | Pinia                       |
-| Routing          | Vue Router                  |
-| Real-time        | Socket.IO                   |
-| Email            | EmailJS                     |
-| Linting          | Stylelint, html-validate    |
+| Área | Tecnología |
+| --- | --- |
+| Framework | Vue 3 (Composition API) |
+| Lenguaje | TypeScript |
+| Compilación | Vite |
+| Estado | Pinia |
+| Rutas | Vue Router |
+| Tiempo real | Socket.IO |
+| Emails | EmailJS |
+| Validación de estilos y HTML | Stylelint, html-validate |
 
-## Prerequisites
+## Requisitos
 
-- Node.js `^20.19.0` or `>=22.12.0`
+- Node.js `^20.19.0` o `>=22.12.0`
 - npm
 
-## Getting Started
+## Empezar
 
-1. **Clone the repository**
+1. **Cloná el repositorio**
 
    ```bash
    git clone https://github.com/matsdah/NUXU-SMART-HOME.git
    cd NUXU-SMART-HOME/frontend
    ```
 
-2. **Install dependencies**
+2. **Instalá las dependencias**
 
    ```bash
    npm install
    ```
 
-3. **Configure environment variables**
+3. **Configurá las variables de entorno**
 
    ```bash
    cp .env.example .env
    ```
 
-   | Variable | Required | Purpose |
+   | Variable | Obligatoria | Para qué sirve |
    | --- | --- | --- |
-   | `VITE_API_BASE_URL` | Yes | Course API base URL |
-   | `VITE_API_KEY` | Yes | Your API key |
-   | `VITE_WS_URL` | No | Socket.IO server; live updates are off without it |
-   | `VITE_EMAILJS_*` | For emails | Verification and password recovery emails |
+   | `VITE_API_BASE_URL` | Sí | URL base de la API de la materia |
+   | `VITE_API_KEY` | Sí | Tu clave de la API |
+   | `VITE_WS_URL` | No | Servidor de Socket.IO; sin ella no hay cambios en vivo |
+   | `VITE_EMAILJS_*` | Para los emails | Verificación de cuenta y recuperación de contraseña |
 
-4. **Start the development server**
+4. **Iniciá el servidor de desarrollo**
 
    ```bash
    npm run dev
    ```
 
-## Available Scripts
+## Comandos
 
-| Command                  | Description                          |
-| ------------------------ | ------------------------------------ |
-| `npm run dev`            | Start Vite dev server                |
-| `npm run build`          | Type-check and build for production  |
-| `npm run preview`        | Preview production build             |
-| `npm run type-check`     | Run TypeScript type checking         |
-| `npm run validate:html`  | Validate HTML in Vue templates       |
-| `npm run validate:css`   | Lint CSS with Stylelint              |
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Inicia el servidor de desarrollo |
+| `npm run build` | Verifica los tipos y compila para producción |
+| `npm run preview` | Muestra la versión compilada |
+| `npm run type-check` | Verifica los tipos de TypeScript |
+| `npm run validate:html` | Valida el HTML de los componentes de Vue |
+| `npm run validate:css` | Revisa el CSS con Stylelint |
 
-## Project Structure
+## Estructura del proyecto
 
 ```text
 frontend/src/
-├── app/                  # App-level config (router, stores)
+├── app/                  # Configuración general (rutas y estado)
 ├── modules/
-│   ├── auth/             # Login, register, recovery, verification
-│   ├── devices/          # Device cards and control panels
-│   ├── homes/            # Home management dashboard
-│   ├── logs/             # Activity log viewer
-│   ├── rooms/            # Room management
-│   ├── routines/         # Routine creation and scheduling
-│   └── settings/         # User and home settings
-├── services/             # API client, WebSocket, email
-└── shared/               # Reusable components, composables, styles
+│   ├── auth/             # Ingreso, registro, recuperación y verificación
+│   ├── devices/          # Tarjetas y controles de dispositivos
+│   ├── homes/            # Administración de casas
+│   ├── logs/             # Historial de actividad
+│   ├── rooms/            # Ambientes
+│   ├── routines/         # Creación y horarios de rutinas
+│   └── settings/         # Configuración del usuario y de la casa
+├── services/             # Cliente de la API, WebSocket y emails
+└── shared/               # Componentes, composables y estilos reutilizables
 ```
 
-## Authors
+## Autores
 
-Mateo Andrioli, Santino Giambelluca, Carolina Goldbaum and Santiago Fraga. ITBA, 2026.
+Mateo Andrioli, Santino Giambelluca, Carolina Goldbaum y Santiago Fraga. ITBA, 2026.
 
-## License
+## Licencia
 
 [MIT](LICENSE.md)
