@@ -1,15 +1,18 @@
-# NUXU — Smart Home Management
+# NUXU
 
-A modern smart home management web application built with Vue 3, Vite, and TypeScript. Control IoT devices, create automated routines, organize rooms, and monitor activity logs — all in real time.
+A web app to run a smart home from one place: control ten kinds of devices, organize them by home and room, and automate them with routines.
 
-Developed as part of the **Human-Computer Interaction (HCI)** course at **ITBA** (Instituto Tecnológico de Buenos Aires).
+![NUXU landing page](docs/landing.png)
+
+Built with Vue 3 and TypeScript for the **Human-Computer Interaction** course at [ITBA](https://www.itba.edu.ar/). There is also a [native Android version](https://github.com/matsdah/SMART-HOME-ANDROID).
 
 ## Features
 
 - **Device Control** — manage lights, AC, blinds, alarms, speakers, ovens, fridges, doors, taps, and vacuums with device-specific control panels
 - **Homes & Rooms** — organize devices across multiple homes and rooms with drag-and-drop reordering
-- **Routines** — create automated routines with scheduling and multi-device actions
-- **Activity Logs** — view real-time event history via WebSocket
+- **Routines** — combine actions on several devices and run them on demand or on a schedule (schedules run while the Routines page is open)
+- **Activity Logs** — browse and filter the event history
+- **Live Updates** — device changes arrive over Socket.IO, when a WebSocket URL is configured
 - **Authentication** — register, login, email verification, and password recovery
 - **Settings** — user preferences and home configuration
 - **Responsive Design** — works on desktop and mobile
@@ -37,8 +40,8 @@ Developed as part of the **Human-Computer Interaction (HCI)** course at **ITBA**
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/matsdah/HCI_TP2.git
-   cd HCI_TP2/frontend
+   git clone https://github.com/matsdah/NUXU-SMART-HOME.git
+   cd NUXU-SMART-HOME/frontend
    ```
 
 2. **Install dependencies**
@@ -53,7 +56,12 @@ Developed as part of the **Human-Computer Interaction (HCI)** course at **ITBA**
    cp .env.example .env
    ```
 
-   Edit `.env` and set your `VITE_API_KEY`.
+   | Variable | Required | Purpose |
+   | --- | --- | --- |
+   | `VITE_API_BASE_URL` | Yes | Course API base URL |
+   | `VITE_API_KEY` | Yes | Your API key |
+   | `VITE_WS_URL` | No | Socket.IO server; live updates are off without it |
+   | `VITE_EMAILJS_*` | For emails | Verification and password recovery emails |
 
 4. **Start the development server**
 
@@ -91,4 +99,8 @@ frontend/src/
 
 ## Authors
 
-ITBA — HCI Course, 2025
+Mateo Andrioli, Santino Giambelluca, Carolina Goldbaum and Santiago Fraga. ITBA, 2026.
+
+## License
+
+[MIT](LICENSE.md)
