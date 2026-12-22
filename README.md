@@ -4,7 +4,7 @@ Una aplicación web para manejar una casa inteligente desde un solo lugar: contr
 
 ![Página de inicio de NUXU](docs/landing.png)
 
-Hecha con Vue 3 y TypeScript para la materia **Interacción Humano-Computadora** del [ITBA](https://www.itba.edu.ar/). También hay una [versión nativa para Android](https://github.com/matsdah/SMART-HOME-ANDROID).
+Hecha con Vue 3 y TypeScript para la materia **Interacción Hombre-Computadora** del [ITBA](https://www.itba.edu.ar/). También hay una [versión nativa para Android](https://github.com/matsdah/SMART-HOME-ANDROID).
 
 ## Funciones
 
